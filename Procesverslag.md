@@ -18,7 +18,26 @@ Mijn eerste uitdaging was het realistisch uit laten zien van de knoppen. Hiervoo
 
 ![draai knop](https://raw.githubusercontent.com/wongsrila/modulair-bedieningspaneel/main/images/Screenshot%202023-03-08%20at%2021.58.11.png)
 
+Waar ik eigenlijk het meest trots op ben, zijn de schroeven in de hoeken. Dit heb ik gemaakt `::before` en `::after` elementen. Ook dit heb ik niet eerder gebruikt. Voor elk schroef heb ik een `rotate` op gezet zodat ze niet allemaal even recht staan. Dit maakt het natuurlijker. Ook voor de `::before` en `::after` elementen heb ik `box-shadow` toegepast. Op dit moment kan ik de knop alleen laten draaien met een `:hover` selector. Dit is het enige wat ik nog kan gebruiken. Ik weet nog niet hoe ik, door een ander element te selecteren, een ander element kan aansturen. Als ik dit eenmaal kan en weet te gebruiken, ga ik veel meer kunnen doen met de interactie. Zo wil ik bijvoorbeeld dat als de gebruiker de knop draait, dat het donker groen lampje boven de draaiknop, licht groen wordt zodat het lijkt dat het lampje dan aan gaat.
+
+Ik ben deze week ook tegen een probleem aangelopen. Dit probleem is dat als de knop draait, ook de schaduwen meedraaien. Dit is natuurlijk niet de bedoeling en ziet het er gek uit. hiervoor heb ik hulp gevraagd aan een van mijn klasgenoten die mij uitlegde hoe ik dit het beste kon aanpakken. Wat ik heb geleerd is dat je ook `transform: rotate` op `::before` elementen kan zetten. Dit heb ik dus ook gedaan en kan ik de `transform: rotate` weghalen op de hele knop element.
+
+```css
+label::before {
+  transform: rotate(90deg);
+}
+```
 
 # Week 3
+Nu ik de styling een beetje onder de knie begin te krijgen wil ik mij gaan focussen op de interactie. Ik wil elementen kunnen besturen met andere elementen zonder hiervoor Javascript voor te gebruiken. Ik heb de afgelopen weken vaak over de `:has()` selector gehoord maar nog niet echt begrepen hoe dit mij kon helpen. Ik ben dus online gaan zoeken en veel filmpjes gekeken en artikelen gelezen. Hier heb ik enigszins wat van geleerd maar nog steeds niet wat ik wilde doen. Ik ben toen weer naar een van mijn klasgenoten gegaan en om uitleg gevraagd. Hij had zelf namelijk de functionaliteiten die ik ook wilde toepassen. Na zijn uitleg klikte het opeens. Wat een eye-opener was voor me is de scope bepalen waarop je de `:has()` zet. Dit wist ik in begin niet.
+
+```css
+main:has(input[value='checkbox_4']:checked) section > div {
+  background-color: var(--bg-color-green-dark);
+}
+main:has(input[value='checkbox_8']:checked) section > div {
+  background-color: var(--bg-color-green-dark);
+}
+```
 
 # Week 4
