@@ -92,3 +92,6 @@ body:has(input[value='checkbox_1']:checked) #right_pupil {
   animation: move_left-eye 2s ease infinite;
 }
 ```
+
+## Eindresultaat
+![](https://raw.githubusercontent.com/wongsrila/modulair-bedieningspaneel/main/images/Screenshot%202023-03-08%20at%2022.45.35.png)
