@@ -39,5 +39,56 @@ main:has(input[value='checkbox_8']:checked) section > div {
   background-color: var(--bg-color-green-dark);
 }
 ```
+Hierboven zie je hoe ik de `:has()` heb toegepast. Het is belangrijk dat de twee elementen die je wilt koppelen in de scope van de `:has()` zit. In dit geval zitten ze allebei in de `main`.
+
+Mijn volgende uitdaging is het klikbaar maken van de vier opties. Nu heb ik alleen de interactie met een hover. Dit moeten natuurlijk klikbaar worden per positie. Ik heb inspiratie op gedaan van een mede student die dit ook had. Zij gebruikte een radio input met vier opties. Elke optie heeft dan zijn eigen `value` die ik dan weer in de CSS kon selecteren. Super slim!
+
+```HTML
+<input type="radio" name="btn_1" value="checkbox_1" />
+<input type="radio" name="btn_1" value="checkbox_2" />
+<input type="radio" name="btn_1" value="checkbox_3" />
+<input type="radio" name="btn_1" value="checkbox_4" />
+```
+
+```css
+main:has(input[value='checkbox_1']:checked) section label::before {
+  transform: rotate(90deg);
+}
+main:has(input[value='checkbox_2']:checked) section label::before {
+  transform: rotate(180deg);
+}
+main:has(input[value='checkbox_3']:checked) section label::before {
+  transform: rotate(270deg);
+}
+main:has(input[value='checkbox_4']:checked) section label::before {
+  transform: rotate(0deg);
+}
+```
 
 # Week 4
+Het enige wat ik dus nog mis is een element wat mijn bedieningspaneel bedient. Na lang brainstormen ben ik gegaan voor een zwevende gezicht die ik heb gemaakt met SVG in Figma. Het idee hiermee is dat je met de verschillende draaiknoppen verschillende gezichtsuitdrukking kan maken. Dit is namelijk ook weer een leuke uitdaging om met SVG's te werken en dit dan weer te manipuleren. Nu ik de `:has()` selector begrijp gaat dit proces een stuk sneller. Het enige wat ik moest ontdekken hoe ik bepaalde SVG elementen kon selecteren. Omdat dit best een hoop zijn ben ik toch #id's gaan gebruiken. Dit is ook goedgekeurd door Sanne zelf.
+
+Ook ben ik begonnen met het gebruiken van animaties. Dit heb ik ook niet eerder gebruikt. Zoals gewoonlijk voor mij ben ik YouTube filmpjes gaan kijken over hoe je kan animeren. Ook heb ik voorbeelden gezien bij codepens. Mijn eerste animatie was het laten bewegen van de ogen, die heen en weer gaan van links naar rechts. 
+
+```css
+@keyframes move_left-eye {
+  0% {
+    transform: translateX(0);
+  }
+
+  50% {
+    transform: translateX(70px);
+  }
+
+  100% {
+    transform: translateX(0px);
+  }
+}
+```
+
+```css
+body:has(input[value='checkbox_1']:checked) #left_pupil,
+body:has(input[value='checkbox_1']:checked) #right_pupil {
+  animation: move_left-eye 2s ease infinite;
+}
+```
